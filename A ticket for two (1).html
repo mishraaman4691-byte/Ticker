@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A ticket for two</title>
+<meta name="claude:search" content="A date invitation shaped like a golden ticket. The invitee picks a plan and a day, writes a note and sends the answer back on WhatsApp.">
+<style>
+:root{box-sizing:border-box;--bg:#fff6dc;--card:#fff;--ink:#4a1420;--accent:#b3173a;--gold:#f2b705;color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211014;--card:#33191f;--ink:#ffeec4;--accent:#ff6b86;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#211014;--card:#33191f;--ink:#ffeec4;--accent:#ff6b86;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;padding:20px}
+main{max-width:400px;margin:auto;background:var(--card);border:3px dashed var(--gold);border-radius:18px;padding:24px;text-align:center}
+h1{color:var(--accent);margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:10px 14px}
+input,textarea{width:100%}
+button[aria-pressed="true"],#send{background:var(--accent);border-color:var(--accent);color:var(--card)}
+#send{width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<div>🎟️ ADMIT TWO</div>
+<h1>My love, will you go on a date with me?</h1>
+<p>One ticket, valid only for my favourite person.</p>
+<div class="row" id="answer"><button>Yes! 💛</button><button>Obviously yes 🥰</button><button>Convince me 😏</button></div>
+<h3>Pick our afternoon plan</h3>
+<div class="row" id="plan"><button>☕ Coffee with Amanwa</button><button>🍛 Lunch, and you steal from my plate</button><button>💬 Just us, talking with no hurry</button><button>🍨 Dessert first, lunch later</button></div>
+<h3>Pick the day</h3>
+<input type="date" id="day" aria-label="Date">
+<h3>Anything else?</h3>
+<textarea id="note" rows="3" aria-label="Note" placeholder="I want dessert too…"></textarea>
+<button id="send">Send my answer 💌</button>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const pick={};
+for(const id of ['answer','plan'])document.getElementById(id).onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ for(const b of e.currentTarget.children)b.setAttribute('aria-pressed',b===e.target);
+ pick[id]=e.target.textContent;
+};
+document.getElementById('send').onclick=()=>{
+ const msg=document.getElementById('msg');
+ if(!pick.answer||!pick.plan){msg.textContent='Choose an answer and a plan first 💛';return}
+ const text=`${pick.answer}\nPlan: ${pick.plan}\nDay: ${document.getElementById('day').value||'you choose'}\n${document.getElementById('note').value}`;
+ const url='https://wa.me/919619088524?text='+encodeURIComponent(text);
+ window.open(url,'_blank','noopener');
+ msg.textContent='';
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='If WhatsApp didn’t open, tap here';a.style.color='inherit';
+ const p=document.createElement('p');p.textContent=text;p.style.whiteSpace='pre-line';
+ msg.append(a,p);
+};
+</script>
+</body>
+</html>
